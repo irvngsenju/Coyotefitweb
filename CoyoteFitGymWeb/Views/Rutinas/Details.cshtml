@@ -1,0 +1,58 @@
+﻿@model CoyoteFitGymWeb.Models.Rutina
+@{
+    ViewData["Title"] = "Detalle de Rutina";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <a asp-action="Index" class="btn-coyote-secondary">← Regresar</a>
+        <h1 class="page-title">@Model.Nombre</h1>
+    </div>
+    <a asp-action="Edit" asp-route-id="@Model.IdRutina" class="btn-coyote-primary">Editar rutina</a>
+</div>
+
+<div class="card-panel">
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <small class="text-muted d-block">Socio asignado</small>
+            <strong class="fs-5">@(Model.Socio?.NombreCompleto ?? "Sin asignar")</strong>
+        </div>
+        <div class="col-md-4">
+            <small class="text-muted d-block">Fecha de creación</small>
+            <strong class="fs-5">@Model.FechaCreacion.ToString("dd/MM/yyyy")</strong>
+        </div>
+        <div class="col-md-4">
+            <small class="text-muted d-block">Estado</small>
+            @if (Model.Activa)
+            {
+                <span class="badge-estado badge-activa mt-1">✓ Activa</span>
+            }
+            else
+            {
+                <span class="badge-estado badge-inactiva mt-1">✕ Inactiva</span>
+            }
+        </div>
+    </div>
+
+    <table class="table align-middle">
+        <thead style="background-color: #F3F4F6;">
+            <tr>
+                <th>#</th>
+                <th>Ejercicio</th>
+                <th>Series</th>
+                <th>Repeticiones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ej in Model.Ejercicios)
+            {
+                <tr>
+                    <td>@ej.Orden</td>
+                    <td class="fw-semibold">@ej.Nombre</td>
+                    <td>@ej.Series</td>
+                    <td>@ej.Repeticiones</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

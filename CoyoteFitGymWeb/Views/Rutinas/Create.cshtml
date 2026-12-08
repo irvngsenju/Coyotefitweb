@@ -1,0 +1,154 @@
+﻿@model CoyoteFitGymWeb.Models.Rutina
+@{
+    ViewData["Title"] = "Crear Rutina";
+}
+
+<form asp-action="Create" method="post" id="formRutina">
+    @Html.AntiForgeryToken()
+
+    <!-- Encabezado idéntico al Mockup PANT-06 -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-action="Index" class="btn-coyote-secondary">← Regresar</a>
+            <h1 class="page-title">Rutinas</h1>
+        </div>
+        <button type="submit" class="btn-coyote-primary">Guardar rutina</button>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
+    }
+
+    <div class="card-panel">
+        <!-- Fila superior: Nombre de la rutina + Asignar a socio -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label asp-for="Nombre" class="form-label fw-semibold">Nombre de la rutina</label>
+                <input asp-for="Nombre" class="form-control form-control-coyote" placeholder="Ej. Hipertrofia Pierna A" />
+                <span asp-validation-for="Nombre" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="IdSocio" class="form-label fw-semibold">Asignar a socio</label>
+                <select asp-for="IdSocio" asp-items="ViewBag.Socios" class="form-select form-select-coyote">
+                    <option value="">Seleccionar socio</option>
+                </select>
+                <span asp-validation-for="IdSocio" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <!-- Tabla dinámica de ejercicios (PANT-06) -->
+        <div class="table-responsive">
+            <table class="table align-middle" id="tablaEjercicios">
+                <thead style="background-color: #F3F4F6;">
+                    <tr>
+                        <th style="width: 50%;">Ejercicio</th>
+                        <th style="width: 18%;">Series</th>
+                        <th style="width: 18%;">Repeticiones</th>
+                        <th style="width: 14%;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyEjercicios">
+                    @for (int i = 0; i < Model.Ejercicios.Count; i++)
+                    {
+                        <tr>
+                            <td>
+                                <input type="text"
+                                       name="Ejercicios[@i].Nombre"
+                                       value="@Model.Ejercicios[i].Nombre"
+                                       class="form-control form-control-coyote campo-nombre"
+                                       placeholder="Ej. Sentadilla libre"
+                                       required />
+                            </td>
+                            <td>
+                                <input type="number"
+                                       name="Ejercicios[@i].Series"
+                                       value="@Model.Ejercicios[i].Series"
+                                       class="form-control form-control-coyote campo-series"
+                                       min="1" max="50"
+                                       required />
+                            </td>
+                            <td>
+                                <input type="number"
+                                       name="Ejercicios[@i].Repeticiones"
+                                       value="@Model.Ejercicios[i].Repeticiones"
+                                       class="form-control form-control-coyote campo-reps"
+                                       min="1" max="200"
+                                       required />
+                            </td>
+                            <td>
+                                <button type="button" class="btn-coyote-secondary w-100" onclick="quitarFila(this)">
+                                    Quitar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botón ancho + Agregar ejercicio (PANT-06) -->
+        <button type="button" class="btn-coyote-secondary w-100 mt-2" onclick="agregarFila()">
+            + Agregar ejercicio
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function agregarFila() {
+            const tbody = document.getElementById("tbodyEjercicios");
+            const index = tbody.querySelectorAll("tr").length;
+
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+                <td>
+                    <input type="text" name="Ejercicios[${index}].Nombre"
+                           class="form-control form-control-coyote campo-nombre"
+                           placeholder="Nombre del ejercicio" required />
+                </td>
+                <td>
+                    <input type="number" name="Ejercicios[${index}].Series"
+                           value="3" min="1" max="50"
+                           class="form-control form-control-coyote campo-series" required />
+                </td>
+                <td>
+                    <input type="number" name="Ejercicios[${index}].Repeticiones"
+                           value="12" min="1" max="200"
+                           class="form-control form-control-coyote campo-reps" required />
+                </td>
+                <td>
+                    <button type="button" class="btn-coyote-secondary w-100" onclick="quitarFila(this)">
+                        Quitar
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(fila);
+        }
+
+        function quitarFila(boton) {
+            const tbody = document.getElementById("tbodyEjercicios");
+            const filas = tbody.querySelectorAll("tr");
+
+            // Regla RN-06: Debe existir al menos 1 ejercicio
+            if (filas.length <= 1) {
+                alert("La rutina debe tener al menos un ejercicio (RN-06).");
+                return;
+            }
+
+            boton.closest("tr").remove();
+            reindexarFilas();
+        }
+
+        function reindexarFilas() {
+            const filas = document.querySelectorAll("#tbodyEjercicios tr");
+            filas.forEach((fila, idx) => {
+                fila.querySelector(".campo-nombre").name = `Ejercicios[${idx}].Nombre`;
+                fila.querySelector(".campo-series").name = `Ejercicios[${idx}].Series`;
+                fila.querySelector(".campo-reps").name = `Ejercicios[${idx}].Repeticiones`;
+            });
+        }
+    </script>
+}

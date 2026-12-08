@@ -1,0 +1,117 @@
+﻿@model IEnumerable<CoyoteFitGymWeb.Models.Rutina>
+@{
+    ViewData["Title"] = "Rutinas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title">Rutinas</h1>
+    <a asp-action="Create" class="btn-coyote-primary">+ Nueva rutina</a>
+</div>
+
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success mb-4" role="alert">
+        ✓ @TempData["MensajeExito"]
+    </div>
+}
+
+<div class="card-panel">
+    <form method="get" asp-action="Index" class="row g-3 mb-4">
+        <div class="col-md-8">
+            <label for="buscar" class="form-label fw-semibold">Buscar rutina o socio</label>
+            <input type="text" id="buscar" name="buscar" value="@ViewBag.Buscar"
+                   class="form-control form-control-coyote"
+                   placeholder="Nombre de la rutina o del socio..." />
+        </div>
+        <div class="col-md-3">
+            <label for="estado" class="form-label fw-semibold">Estado</label>
+            <select id="estado" name="estado" class="form-select form-select-coyote" onchange="this.form.submit()">
+                @{
+                    string sel = ViewBag.EstadoSeleccionado ?? "Todas";
+                }
+                <option value="Todas" selected="@(sel == "Todas")">Todas</option>
+                <option value="Activas" selected="@(sel == "Activas")">Activas</option>
+                <option value="Inactivas" selected="@(sel == "Inactivas")">Inactivas (Baja)</option>
+            </select>
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+            <button type="submit" class="btn-coyote-secondary w-100">Filtrar</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead style="background-color: #F3F4F6;">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre de la rutina</th>
+                    <th>Socio asignado</th>
+                    <th>Ejercicios</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No se encontraron rutinas registradas.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.IdRutina</td>
+                            <td class="fw-semibold">@item.Nombre</td>
+                            <td>@(item.Socio?.NombreCompleto ?? "Sin asignar")</td>
+                            <td>@item.Ejercicios.Count ejercicio(s)</td>
+                            <td>@item.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (item.Activa)
+                                {
+                                    <span class="badge-estado badge-activa">✓ Activa</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-estado badge-inactiva">✕ Inactiva</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-action="Details" asp-route-id="@item.IdRutina" class="btn-coyote-secondary">
+                                        Ver
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.IdRutina" class="btn-coyote-secondary">
+                                        Editar
+                                    </a>
+
+                                    @if (item.Activa)
+                                    {
+                                        <form asp-action="Inactivar" asp-route-id="@item.IdRutina" method="post" class="d-inline"
+                                              onsubmit="return confirm('¿Deseas inactivar la rutina @item.Nombre?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-coyote-danger">Inactivar</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Reactivar" asp-route-id="@item.IdRutina" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-coyote-secondary">Reactivar</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    <small class="text-muted">Mostrando @Model.Count() rutina(s)</small>
+</div>

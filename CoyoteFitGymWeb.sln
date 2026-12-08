@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoyoteFitGymWeb", "CoyoteFitGymWeb\CoyoteFitGymWeb.csproj", "{B5435C03-4832-4101-BB21-4894578D01EA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B5435C03-4832-4101-BB21-4894578D01EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5435C03-4832-4101-BB21-4894578D01EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5435C03-4832-4101-BB21-4894578D01EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5435C03-4832-4101-BB21-4894578D01EA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {41B0CC84-F524-4803-8FB4-0925AA5E6EAD}
+	EndGlobalSection
+EndGlobal
