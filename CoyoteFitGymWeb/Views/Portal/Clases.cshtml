@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Clases";
+    Layout = "_LayoutPortal";
+}
+
+<h1 class="page-title mb-3">Clases</h1>
+<partial name="_AvisoMaqueta" />
+<div class="alerta-info mb-4">i Para inscribirte necesitas una membresía vigente y que haya cupo.</div>
+
+<div class="mb-3" style="max-width:260px">
+    <label class="form-label fw-semibold">Día</label>
+    <select class="form-select form-select-coyote"><option>Todos</option></select>
+</div>
+
+<div class="card-panel p-0 overflow-hidden mb-4">
+    <table class="table align-middle mb-0">
+        <thead style="background-color: #F3F4F6;">
+            <tr><th class="ps-3">Clase</th><th>Entrenador</th><th>Horario</th><th>Cupo</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class="ps-3">[Clase 1]</td><td>[Entrenador]</td><td>Lun 00:00</td><td>00/00</td><td><button type="button" class="btn-coyote-primary" style="min-height:40px">Inscribirme</button></td></tr>
+            <tr><td class="ps-3">[Clase 2]</td><td>[Entrenador]</td><td>Mar 00:00</td><td>00/00</td><td><button type="button" class="btn-coyote-secondary" style="min-height:40px;background:#D1D5DB;border-color:#D1D5DB;color:#374151" disabled>Cupo lleno</button></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 class="section-title mb-3">Mis inscripciones</h2>
+<div class="card-panel d-flex justify-content-between align-items-center">
+    <span>[Clase] · día 00:00</span>
+    <button type="button" class="btn-coyote-secondary">Cancelar inscripción</button>
+</div>

@@ -8,18 +8,22 @@
     <link rel="stylesheet" href="~/css/coyotefit.css" asp-append-version="true" />
 </head>
 <body>
+    @{
+        var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+        string Act(string c) => ctrl == c ? "active" : "";
+    }
     <div class="app-wrapper">
         <nav class="sidebar">
             <div class="sidebar-brand">COYOTE FIT GYM</div>
-            <a asp-controller="Rutinas" asp-action="Index"
-               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Rutinas" ? "active" : "")">
-                Rutinas
-            </a>
-            <!-- Enlace al módulo de tu compañero -->
-            <a asp-controller="Socios" asp-action="Index"
-               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Socios" ? "active" : "")">
-                Socios y Membresías
-            </a>
+            <a asp-controller="Panel" asp-action="Index" class="@Act("Panel")">Panel</a>
+            <a asp-controller="Socios" asp-action="Index" class="@Act("Socios")">Socios</a>
+            <a asp-controller="Membresias" asp-action="Index" class="@Act("Membresias")">Membresías</a>
+            <a asp-controller="Rutinas" asp-action="Index" class="@Act("Rutinas")">Rutinas</a>
+            <a asp-controller="Pagos" asp-action="Index" class="@Act("Pagos")">Pagos</a>
+            <a asp-controller="Productos" asp-action="Index" class="@Act("Productos")">Productos</a>
+            <a asp-controller="Pedidos" asp-action="Index" class="@Act("Pedidos")">Pedidos</a>
+            <a asp-controller="Reportes" asp-action="Index" class="@Act("Reportes")">Reportes</a>
+            <a asp-controller="Cuentas" asp-action="Index" class="@Act("Cuentas")">Cuentas</a>
         </nav>
 
         <main class="main-content">

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Coyote Fit Gym</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/coyotefit.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var accion = ViewContext.RouteData.Values["action"]?.ToString();
+        string Act(string a) => accion == a ? "active" : "";
+    }
+    <div class="movil-wrapper">
+        <header class="movil-topbar">
+            <a asp-controller="Portal" asp-action="Clases" class="btn-coyote-secondary" style="min-height:40px" title="Menú">≡</a>
+            <span>@ViewData["Title"]</span>
+            @if (IsSectionDefined("TopRight"))
+            {
+                @RenderSection("TopRight")
+            }
+            else
+            {
+                <span style="width:48px"></span>
+            }
+        </header>
+        <div class="movil-body">
+            @RenderBody()
+        </div>
+        <nav class="movil-nav">
+            <a asp-controller="Portal" asp-action="Perfil" class="@Act("Perfil")">Perfil</a>
+            <a asp-controller="Portal" asp-action="Clases" class="@Act("Clases")">Clases</a>
+            <a asp-controller="Portal" asp-action="Catalogo" class="@Act("Catalogo")">Catálogo</a>
+            <a href="#">Pedidos</a>
+        </nav>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

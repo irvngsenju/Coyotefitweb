@@ -1,0 +1,55 @@
+@model CoyoteFitGymWeb.Models.Socio
+@using CoyoteFitGymWeb.Models
+@{
+    ViewData["Title"] = "Renovar membresía";
+}
+
+<form asp-action="Renovar" asp-route-id="@Model.IdSocio" method="post">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-action="Index" class="btn-coyote-secondary">← Regresar</a>
+            <h1 class="page-title">Renovar membresía</h1>
+        </div>
+        <button type="submit" class="btn-coyote-primary">Confirmar renovación</button>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
+    }
+
+    <div class="card-panel mb-4">
+        <div class="fw-semibold fs-5">@Model.NombreCompleto <small class="text-muted">#@Model.IdSocio</small></div>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+            <span>Plan actual: @Model.TipoMembresia · vence @Model.FechaVencimiento.ToString("dd/MM/yyyy")</span>
+            <partial name="_BadgeMembresia" model="Model.EstadoMembresia" />
+        </div>
+        <div class="text-muted small mt-2">
+            @if (Model.FechaVencimiento.Date > DateTime.Today)
+            {
+                <text>La membresía sigue vigente: el nuevo periodo se suma a la fecha de vencimiento actual.</text>
+            }
+            else
+            {
+                <text>La membresía ya venció: el nuevo periodo cuenta desde hoy.</text>
+            }
+        </div>
+    </div>
+
+    <h2 class="section-title mb-3">Elige el plan</h2>
+    <div class="row g-3">
+        @foreach (var plan in MembresiaPlanes.Todos)
+        {
+            var nuevo = MembresiaPlanes.NuevoVencimiento(Model.FechaVencimiento, plan);
+            <div class="col-md-6 col-xl-3">
+                <input type="radio" class="plan-opcion visually-hidden" name="plan" id="@("plan_" + plan.Nombre)" value="@plan.Nombre"
+                       checked="@(plan.Nombre == Model.TipoMembresia)" />
+                <label class="plan-card" for="@("plan_" + plan.Nombre)">
+                    <div class="fw-bold fs-5">@plan.Nombre</div>
+                    <div class="text-muted">@plan.Duracion</div>
+                    <div class="mt-2 small">Nuevo vencimiento:<br /><strong>@nuevo.ToString("dd/MM/yyyy")</strong></div>
+                </label>
+            </div>
+        }
+    </div>
+</form>

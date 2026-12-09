@@ -1,0 +1,16 @@
+@model string
+@switch (Model)
+{
+    case "Vigente":
+        <span class="badge-estado badge-activa">✓ Vigente</span>
+        break;
+    case "Por vencer":
+        <span class="badge-estado badge-porvencer">! Por vencer</span>
+        break;
+    case "Vencida":
+        <span class="badge-estado badge-inactiva">✕ Vencida</span>
+        break;
+    default:
+        <span class="badge-estado badge-baja">— Baja</span>
+        break;
+}

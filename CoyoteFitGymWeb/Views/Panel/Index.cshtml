@@ -1,0 +1,63 @@
+@model CoyoteFitGymWeb.Models.PanelViewModel
+@{
+    ViewData["Title"] = "Panel de control";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title">Panel de control</h1>
+    <a asp-controller="Socios" asp-action="Create" class="btn-coyote-primary">+ Registrar socio</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card"><div class="kpi-label">Socios activos</div><div class="kpi-value">@Model.SociosActivos</div></div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card"><div class="kpi-label">Membresías por vencer</div><div class="kpi-value">@Model.MembresiasPorVencer</div></div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card"><div class="kpi-label">Ingresos del mes</div><div class="kpi-value">$000</div></div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card"><div class="kpi-label">Ventas de productos</div><div class="kpi-value">$000</div></div>
+    </div>
+</div>
+
+<div class="alerta-coyote mb-4">! Existencias bajas: [Producto] (quedan 0, mínimo 0)</div>
+<div class="text-muted small mb-4">Ingresos, ventas y existencias son de maqueta; se conectarán con Pagos y Productos.</div>
+
+<h2 class="section-title mb-3">Membresías por vencer y vencidas</h2>
+<div class="card-panel p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead style="background-color: #F3F4F6;">
+                <tr>
+                    <th class="ps-3">Socio</th>
+                    <th>Membresía</th>
+                    <th>Vence</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Pendientes.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">Ninguna membresía por vencer ni vencida.</td></tr>
+                }
+                else
+                {
+                    foreach (var s in Model.Pendientes)
+                    {
+                        <tr>
+                            <td class="ps-3 fw-semibold">@s.NombreCompleto</td>
+                            <td>@s.TipoMembresia</td>
+                            <td>@s.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                            <td><partial name="_BadgeMembresia" model="s.EstadoMembresia" /></td>
+                            <td><a asp-controller="Socios" asp-action="Renovar" asp-route-id="@s.IdSocio" class="btn-coyote-secondary">Renovar</a></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

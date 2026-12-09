@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Catálogo";
+    Layout = "_LayoutMovil";
+}
+
+@section TopRight {
+    <span class="btn-coyote-secondary" style="min-height:40px">Carrito (0)</span>
+}
+
+<partial name="_AvisoMaqueta" />
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <button type="button" class="btn-coyote-primary" style="min-height:40px">Todos</button>
+    <button type="button" class="btn-coyote-secondary">Proteínas</button>
+    <button type="button" class="btn-coyote-secondary">Suplementos</button>
+    <button type="button" class="btn-coyote-secondary">Accesorios</button>
+</div>
+
+<div class="row g-3 mb-4">
+    @for (int i = 0; i < 4; i++)
+    {
+        bool agotado = i == 3;
+        <div class="col-6">
+            <div class="card-panel p-3 h-100">
+                <div class="producto-foto">[Foto]</div>
+                <div class="fw-bold">[Producto]</div>
+                <div class="mb-2">
+                    $000 ·
+                    @if (agotado)
+                    {
+                        <span class="fw-bold" style="color:#B91C1C">✕ Sin existencias</span>
+                    }
+                    else
+                    {
+                        <span class="fw-bold" style="color:#15803D">✓ Disponible</span>
+                    }
+                </div>
+                @if (agotado)
+                {
+                    <button type="button" class="btn-coyote-secondary w-100" style="background:#D1D5DB;border-color:#D1D5DB;color:#374151" disabled>Agotado</button>
+                }
+                else
+                {
+                    <button type="button" class="btn-coyote-primary w-100">Agregar</button>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<button type="button" class="btn-coyote-primary w-100">Generar pedido</button>

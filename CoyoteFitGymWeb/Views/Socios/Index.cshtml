@@ -1,0 +1,128 @@
+@model IEnumerable<CoyoteFitGymWeb.Models.Socio>
+@{
+    ViewData["Title"] = "Socios y membresías";
+    string sel = ViewBag.EstadoSeleccionado ?? "Todos";
+    int pagina = ViewBag.Pagina;
+    int paginas = ViewBag.Paginas;
+    int total = ViewBag.Total;
+    int tam = ViewBag.TamPagina;
+    int desde = total == 0 ? 0 : (pagina - 1) * tam + 1;
+    int hasta = Math.Min(pagina * tam, total);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title">Socios y membresías</h1>
+    <a asp-action="Create" class="btn-coyote-primary">+ Registrar socio</a>
+</div>
+
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success mb-4" role="alert">✓ @TempData["MensajeExito"]</div>
+}
+@if (TempData["MensajeError"] != null)
+{
+    <div class="alert alert-danger mb-4" role="alert">✕ @TempData["MensajeError"]</div>
+}
+
+<form method="get" asp-action="Index" class="row g-3 mb-4">
+    <div class="col-md-8">
+        <label for="buscar" class="form-label fw-semibold">Buscar</label>
+        <input type="text" id="buscar" name="buscar" value="@ViewBag.Buscar"
+               class="form-control form-control-coyote" placeholder="Nombre o ID..." />
+    </div>
+    <div class="col-md-3">
+        <label for="estado" class="form-label fw-semibold">Estado</label>
+        <select id="estado" name="estado" class="form-select form-select-coyote" onchange="this.form.submit()">
+            <option value="Todos" selected="@(sel == "Todos")">Todos</option>
+            <option value="Vigente" selected="@(sel == "Vigente")">Vigentes</option>
+            <option value="PorVencer" selected="@(sel == "PorVencer")">Por vencer</option>
+            <option value="Vencida" selected="@(sel == "Vencida")">Vencidas</option>
+            <option value="Baja" selected="@(sel == "Baja")">Baja</option>
+        </select>
+    </div>
+    <div class="col-md-1 d-flex align-items-end">
+        <button type="submit" class="btn-coyote-secondary w-100">Filtrar</button>
+    </div>
+</form>
+
+<div class="card-panel p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead style="background-color: #F3F4F6;">
+                <tr>
+                    <th class="ps-3">ID</th>
+                    <th>Socio</th>
+                    <th>Membresía</th>
+                    <th>Vence</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No se encontraron socios.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var s in Model)
+                    {
+                        <tr>
+                            <td class="ps-3">#@s.IdSocio</td>
+                            <td class="fw-semibold">@s.NombreCompleto</td>
+                            <td>@s.TipoMembresia</td>
+                            <td>@s.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                            <td><partial name="_BadgeMembresia" model="s.EstadoMembresia" /></td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-action="Details" asp-route-id="@s.IdSocio" class="btn-coyote-secondary">Ver ficha</a>
+                                    @if (s.EstaDeBaja)
+                                    {
+                                        <form asp-action="Reactivar" asp-route-id="@s.IdSocio" method="post" class="d-inline">
+                                            <button type="submit" class="btn-coyote-secondary">Reactivar</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a asp-action="Renovar" asp-route-id="@s.IdSocio" class="btn-coyote-secondary">Renovar</a>
+                                        <a asp-controller="Pagos" asp-action="Index" class="btn-coyote-secondary">Registrar pago</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="d-flex align-items-center gap-3 mt-3">
+    <small class="text-muted">Mostrando @(desde)–@(hasta) de @total</small>
+    @if (paginas > 1)
+    {
+        <nav class="paginacion">
+            @if (pagina > 1)
+            {
+                <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" asp-route-estado="@sel" asp-route-pagina="@(pagina - 1)">‹</a>
+            }
+            @for (int p = Math.Max(1, pagina - 2); p <= Math.Min(paginas, pagina + 2); p++)
+            {
+                if (p == pagina)
+                {
+                    <span class="actual">@p</span>
+                }
+                else
+                {
+                    <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" asp-route-estado="@sel" asp-route-pagina="@p">@p</a>
+                }
+            }
+            @if (pagina < paginas)
+            {
+                <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" asp-route-estado="@sel" asp-route-pagina="@(pagina + 1)">›</a>
+            }
+        </nav>
+    }
+</div>

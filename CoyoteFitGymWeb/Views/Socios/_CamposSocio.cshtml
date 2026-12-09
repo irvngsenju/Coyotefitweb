@@ -1,0 +1,29 @@
+@model CoyoteFitGymWeb.Models.Socio
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="NombreCompleto" class="form-label fw-semibold"></label>
+        <input asp-for="NombreCompleto" class="form-control form-control-coyote" placeholder="Nombre y apellidos" />
+        <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Correo" class="form-label fw-semibold"></label>
+        <input asp-for="Correo" class="form-control form-control-coyote" placeholder="socio@correo.com" />
+        <span asp-validation-for="Correo" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Telefono" class="form-label fw-semibold"></label>
+        <input asp-for="Telefono" class="form-control form-control-coyote" placeholder="644 000 0000" />
+        <span asp-validation-for="Telefono" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="FechaNacimiento" class="form-label fw-semibold"></label>
+        <input asp-for="FechaNacimiento" type="date" class="form-control form-control-coyote" />
+        <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="ContactoEmergencia" class="form-label fw-semibold"></label>
+        <input asp-for="ContactoEmergencia" class="form-control form-control-coyote" placeholder="Nombre y teléfono (opcional)" />
+        <span asp-validation-for="ContactoEmergencia" class="text-danger small"></span>
+    </div>
+</div>

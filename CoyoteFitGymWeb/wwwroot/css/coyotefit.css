@@ -158,3 +158,175 @@
     background-color: #FEE2E2;
     color: #B91C1C;
 }
+
+
+/* ===== Socios y Membresías / nuevas pestañas ===== */
+.badge-porvencer {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.badge-baja {
+    background-color: #E5E7EB;
+    color: #4B5563;
+}
+
+.kpi-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 10px;
+    padding: 16px 20px;
+    height: 100%;
+}
+
+    .kpi-card .kpi-label {
+        color: #6B7280;
+        font-size: 15px;
+    }
+
+    .kpi-card .kpi-value {
+        color: #1E40AF;
+        font-size: 30px;
+        font-weight: bold;
+        line-height: 1.2;
+    }
+
+.alerta-coyote {
+    background-color: #FEF3C7;
+    border-left: 4px solid #B45309;
+    color: #78350F;
+    padding: 12px 16px;
+    border-radius: 4px;
+}
+
+.alerta-info {
+    background-color: #DBEAFE;
+    border-left: 4px solid #1E40AF;
+    color: #1E3A8A;
+    padding: 12px 16px;
+    border-radius: 4px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1E40AF;
+}
+
+.aviso-maqueta {
+    display: inline-block;
+    background-color: #E5E7EB;
+    color: #4B5563;
+    font-size: 13px;
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+}
+
+.paginacion a, .paginacion span {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #1E40AF;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .paginacion a:hover {
+        background-color: #DBEAFE;
+    }
+
+    .paginacion .actual {
+        background-color: #1E40AF;
+        color: #FFFFFF;
+    }
+
+.plan-card {
+    display: block;
+    border: 1.5px solid #D1D5DB;
+    border-radius: 10px;
+    padding: 16px 20px;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+
+.plan-opcion:checked + .plan-card {
+    border-color: #1E40AF;
+    background-color: #DBEAFE;
+}
+
+.dato-ficha dt {
+    color: #6B7280;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.dato-ficha dd {
+    margin-bottom: 14px;
+}
+
+/* ----- Portal del socio / móvil (maquetas) ----- */
+.movil-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: #F3F4F6;
+    display: flex;
+    flex-direction: column;
+}
+
+.movil-topbar {
+    background-color: #1E40AF;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.movil-body {
+    flex-grow: 1;
+    padding: 16px;
+}
+
+.movil-nav {
+    display: flex;
+    background-color: #FFFFFF;
+    border-top: 1px solid #D1D5DB;
+    position: sticky;
+    bottom: 0;
+}
+
+    .movil-nav a {
+        flex: 1;
+        text-align: center;
+        padding: 16px 4px;
+        color: #374151;
+        text-decoration: none;
+    }
+
+        .movil-nav a.active {
+            color: #1E40AF;
+            font-weight: bold;
+        }
+
+.producto-foto {
+    border: 2px dashed #6B7280;
+    background-color: #DBEAFE;
+    border-radius: 6px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 64px;
+}

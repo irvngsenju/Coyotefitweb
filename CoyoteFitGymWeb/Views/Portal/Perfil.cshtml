@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Mi perfil";
+    Layout = "_LayoutMovil";
+}
+
+<partial name="_AvisoMaqueta" />
+
+<div class="card-panel mb-3">
+    <div class="fw-bold mb-2">Mi membresía</div>
+    <span class="badge-estado badge-activa mb-2">✓ Vigente</span>
+    <div>[Mensual] · Vence dd/mm/aaaa</div>
+</div>
+
+<div class="card-panel mb-3">
+    <div class="fw-bold mb-3">Mis rutinas</div>
+    <div class="d-flex justify-content-between align-items-center mb-2"><span>[Rutina 1]</span><button type="button" class="btn-coyote-secondary">Ver</button></div>
+    <div class="d-flex justify-content-between align-items-center"><span>[Rutina 2]</span><button type="button" class="btn-coyote-secondary">Ver</button></div>
+</div>
+
+<div class="card-panel mb-3">
+    <div class="fw-bold mb-3">Mis clases</div>
+    <div class="d-flex justify-content-between align-items-center"><span>[Clase] · día 00:00</span><button type="button" class="btn-coyote-secondary">Cancelar</button></div>
+</div>
+
+<div class="card-panel mb-3">
+    <div class="fw-bold mb-3">Historial de pagos</div>
+    <div class="d-flex justify-content-between align-items-center"><span>dd/mm · $000</span><button type="button" class="btn-coyote-secondary">Ver todos</button></div>
+</div>

@@ -1,0 +1,36 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión - Coyote Fit Gym</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/coyotefit.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="text-center mb-3 fw-bold fs-4" style="color:#1E40AF">COYOTE FIT GYM</div>
+        <div class="card-panel" style="width:100%;max-width:400px">
+            <h1 class="section-title fs-3 mb-3">Iniciar sesión</h1>
+            <partial name="_AvisoMaqueta" />
+            <form onsubmit="return false;">
+                <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
+                <input id="correo" type="email" class="form-control form-control-coyote mb-3" placeholder="usuario@@correo.com" />
+
+                <label for="clave" class="form-label fw-semibold">Contraseña</label>
+                <div class="d-flex gap-2 mb-3">
+                    <input id="clave" type="password" class="form-control form-control-coyote" placeholder="••••••••" />
+                    <button type="button" class="btn-coyote-secondary" onclick="var c=document.getElementById('clave');c.type=c.type==='password'?'text':'password';">Ver</button>
+                </div>
+
+                <label class="mb-3"><input type="checkbox" class="me-2" />Recordar sesión</label>
+                <button type="button" class="btn-coyote-primary w-100">Iniciar sesión</button>
+                <div class="text-center mt-3"><a href="#">¿Olvidaste tu contraseña?</a></div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

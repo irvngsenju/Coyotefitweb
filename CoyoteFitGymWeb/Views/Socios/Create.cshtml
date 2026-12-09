@@ -1,0 +1,37 @@
+@model CoyoteFitGymWeb.Models.Socio
+@{
+    ViewData["Title"] = "Registrar socio";
+}
+
+<form asp-action="Create" method="post">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-action="Index" class="btn-coyote-secondary">← Regresar</a>
+            <h1 class="page-title">Registrar socio</h1>
+        </div>
+        <button type="submit" class="btn-coyote-primary">Guardar socio</button>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
+    }
+
+    <div class="card-panel">
+        <partial name="_CamposSocio" model="Model" />
+
+        <hr class="my-4" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TipoMembresia" class="form-label fw-semibold"></label>
+                <select asp-for="TipoMembresia" asp-items="ViewBag.Planes" class="form-select form-select-coyote"></select>
+                <span asp-validation-for="TipoMembresia" class="text-danger small"></span>
+                <div class="form-text">La membresía empieza hoy; la fecha de vencimiento se calcula según el plan.</div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

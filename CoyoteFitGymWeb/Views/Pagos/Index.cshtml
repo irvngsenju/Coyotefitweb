@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Registrar pago";
+}
+
+<h1 class="page-title mb-3">Registrar pago</h1>
+<partial name="_AvisoMaqueta" />
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <form onsubmit="return false;">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Socio</label>
+                <input type="text" class="form-control form-control-coyote" placeholder="Buscar por nombre" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Membresía</label>
+                <select class="form-select form-select-coyote">
+                    <option>Mensual (vence dd/mm)</option>
+                    <option>Trimestral</option>
+                    <option>Semestral</option>
+                    <option>Anual</option>
+                </select>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Monto</label>
+                    <input type="text" class="form-control form-control-coyote" placeholder="$000.00" />
+                </div>
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Fecha</label>
+                    <input type="text" class="form-control form-control-coyote" placeholder="dd/mm/aaaa" />
+                </div>
+            </div>
+            <fieldset class="border rounded-3 p-3 mb-3 bg-white">
+                <legend class="float-none w-auto fs-6 fw-semibold px-2 mb-0">Método de pago</legend>
+                <div class="d-flex flex-wrap gap-4">
+                    <label><input type="radio" name="metodo" class="me-1" />Efectivo</label>
+                    <label><input type="radio" name="metodo" class="me-1" />Tarjeta</label>
+                    <label><input type="radio" name="metodo" class="me-1" />Transferencia</label>
+                </div>
+            </fieldset>
+            <div class="d-flex gap-2">
+                <a asp-controller="Socios" asp-action="Index" class="btn-coyote-secondary">Cancelar</a>
+                <button type="button" class="btn-coyote-primary">Registrar pago</button>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-6">
+        <h2 class="section-title mb-3">Historial de pagos del socio</h2>
+        <div class="card-panel p-0 overflow-hidden">
+            <table class="table align-middle mb-0">
+                <thead style="background-color: #F3F4F6;">
+                    <tr><th class="ps-3">Fecha</th><th>Monto</th><th>Método</th><th>Recibo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="ps-3">dd/mm/aaaa</td><td>$000</td><td>Efectivo</td><td><button type="button" class="btn-coyote-secondary">PDF</button></td></tr>
+                    <tr><td class="ps-3">dd/mm/aaaa</td><td>$000</td><td>Tarjeta</td><td><button type="button" class="btn-coyote-secondary">PDF</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title">Reportes</h1>
+    <button type="button" class="btn-coyote-secondary">Descargar PDF</button>
+</div>
+<partial name="_AvisoMaqueta" />
+
+<form onsubmit="return false;" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <label class="form-label fw-semibold">Desde</label>
+        <input type="text" class="form-control form-control-coyote" placeholder="dd/mm/aaaa" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label fw-semibold">Hasta</label>
+        <input type="text" class="form-control form-control-coyote" placeholder="dd/mm/aaaa" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label fw-semibold">Método</label>
+        <select class="form-select form-select-coyote">
+            <option>Todos</option>
+            <option>Efectivo</option>
+            <option>Tarjeta</option>
+            <option>Transferencia</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="button" class="btn-coyote-primary">Filtrar</button>
+    </div>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="kpi-card"><div class="kpi-label">Ingresos por membresías</div><div class="kpi-value">$000.00</div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="kpi-card"><div class="kpi-label">Ventas de productos</div><div class="kpi-value">$000.00</div></div>
+    </div>
+</div>
+
+<h2 class="section-title mb-3">Desglose por método de pago</h2>
+<div class="card-panel p-0 overflow-hidden">
+    <table class="table align-middle mb-0">
+        <thead style="background-color: #F3F4F6;">
+            <tr><th class="ps-3">Método</th><th>Movimientos</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class="ps-3">Efectivo</td><td>000</td><td>$000.00</td></tr>
+            <tr><td class="ps-3">Tarjeta</td><td>000</td><td>$000.00</td></tr>
+            <tr><td class="ps-3">Transferencia</td><td>000</td><td>$000.00</td></tr>
+        </tbody>
+    </table>
+</div>

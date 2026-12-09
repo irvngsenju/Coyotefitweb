@@ -1,0 +1,37 @@
+@model CoyoteFitGymWeb.Models.Socio
+@{
+    ViewData["Title"] = "Editar socio";
+}
+
+<form asp-action="Edit" asp-route-id="@Model.IdSocio" method="post">
+    <input type="hidden" asp-for="IdSocio" />
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-action="Details" asp-route-id="@Model.IdSocio" class="btn-coyote-secondary">← Regresar</a>
+            <h1 class="page-title">Editar socio</h1>
+        </div>
+        <button type="submit" class="btn-coyote-primary">Guardar cambios</button>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
+    }
+
+    <div class="card-panel">
+        <partial name="_CamposSocio" model="Model" />
+
+        <hr class="my-4" />
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="fw-semibold">Membresía:</span>
+            <span>@Model.TipoMembresia · vence @Model.FechaVencimiento.ToString("dd/MM/yyyy")</span>
+            <partial name="_BadgeMembresia" model="Model.EstadoMembresia" />
+            <a asp-action="Renovar" asp-route-id="@Model.IdSocio" class="btn-coyote-secondary">Renovar</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
